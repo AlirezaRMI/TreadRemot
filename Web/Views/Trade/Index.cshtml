@@ -1,0 +1,238 @@
+﻿@model Web.Controllers.TradeViewModel
+@{
+    ViewData["Title"] = "TreadRemot";
+}
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"]</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #FFD700 !important;
+            --dark: #0f0f0f !important;
+            --card: #1a1a1a !important;
+        }
+        body {
+            background: linear-gradient(135deg, #000 0%, #111 100%);
+            color: #e0e0e0;
+            font-family: 'Tahoma', sans-serif;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+        h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            text-align: center;
+            background: linear-gradient(90deg, #FFD700, #FFA500, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(255,215,0,0.5);
+            margin-bottom: 40px;
+            animation: glow 3s infinite alternate;
+        }
+        @@keyframes glow { from { filter: drop-shadow(0 0 20px gold); } to { filter: drop-shadow(0 0 40px gold); } }
+
+        .info-card {
+            background: var(--card);
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(255,215,0,0.15);
+            transition: all 0.3s;
+        }
+        .info-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(255,215,0,0.3); }
+
+        .info-card h5 {
+            color: var(--gold);
+            font-size: 1.6rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 10px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px dashed #333;
+            font-size: 1.2rem;
+        }
+        .info-item:last-child { border-bottom: none; }
+        .info-item strong { color: var(--gold); }
+
+        .trade-card {
+            background: var(--card);
+            border: 3px solid var(--gold);
+            border-radius: 25px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 15px 50px rgba(255,215,0,0.2);
+        }
+
+        .form-control, .form-select {
+            background: #222 !important;
+            border: 2px solid var(--gold) !important;
+            color: white !important;
+            height: 60px;
+            font-size: 1.2rem;
+            border-radius: 12px !important;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #ffea00 !important;
+            box-shadow: 0 0 20px rgba(255,215,0,0.6) !important;
+        }
+
+        .btn-trade {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: black;
+            font-weight: bold;
+            font-size: 1.8rem;
+            height: 70px;
+            border-radius: 20px;
+            border: none;
+            transition: all 0.4s;
+            box-shadow: 0 10px 30px rgba(255,215,0,0.4);
+        }
+        .btn-trade:hover {
+            transform: scale(1.05);
+            background: linear-gradient(45deg, #FFA500, #FFD700);
+            box-shadow: 0 20px 50px rgba(255,165,0,0.6);
+        }
+
+        .alert-success {
+            background: linear-gradient(90deg, #001a00, #004d00);
+            border: 3px solid lime;
+            color: lime;
+            font-size: 1.8rem;
+            text-align: center;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            animation: pulse 2s infinite;
+        }
+        .alert-danger {
+            background: linear-gradient(90deg, #330000, #660000);
+            border: 3px solid red;
+            color: red;
+            font-size: 1.8rem;
+            text-align: center;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        @@keyframes pulse { 0% { box-shadow: 0 0 20px lime; } 50% { box-shadow: 0 0 40px lime; } 100% { box-shadow: 0 0 20px lime; } }
+
+        .text-gold { color: var(--gold) !important; }
+
+        @@media (max-width: 768px) {
+            h1 { font-size: 2.8rem; }
+            .info-item { font-size: 1rem; }
+            .btn-trade { font-size: 1.4rem; height: 60px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>TreadRemot</h1>
+
+    <div class="row g-4">
+        <div class="col-lg-6 col-md-12">
+            <div class="info-card">
+                <h5>Symbol Info — @Model.Symbol</h5>
+                <div class="info-item"><span>ارز پایه:</span><strong>@Model.BaseCurrency</strong></div>
+                <div class="info-item"><span>ارز قیمت:</span><strong>@Model.QuoteCurrency</strong></div>
+                <div class="info-item"><span>Pip Size:</span><strong>@Model.SymbolInfo?.PipSize</strong></div>
+                <div class="info-item"><span>Step Volume:</span><strong>@Model.SymbolInfo?.StepVolume</strong></div>
+                <div class="info-item"><span>حجم قرارداد:</span><strong>@Model.ContractSize</strong></div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 col-md-12">
+            <div class="info-card">
+                <h5>Account Information</h5>
+                <div class="info-item"><span>شماره حساب:</span><strong>@Model.Account?.AccountId</strong></div>
+                <div class="info-item"><span>بروکر:</span><strong>@Model.Account?.BrokerName</strong></div>
+                <div class="info-item"><span>بالانس:</span><strong class="text-success">$@Model.Account?.Balance</strong></div>
+                <div class="info-item"><span>اکوئیتی:</span><strong class="text-warning">$@Model.Account?.Equity</strong></div>
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="trade-card">
+        <h3 class="text-center mb-5 text-gold fw-bold">Open Trade</h3>
+        <form method="post">
+            <input type="hidden" name="Symbol" value="@Model.Symbol" />
+            
+            <div class="mb-4">
+                <label class="form-label text-gold fs-4 mb-3">
+                    <i class="fas fa-exchange-alt me-3"></i>Direction
+                </label>
+                <select name="Action" class="form-select form-select-lg" asp-for="Action">
+                    <option value="BUY">BUY (Long)</option>
+                    <option value="SELL">SELL (Short)</option>
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label text-gold fs-4 mb-3">
+                    <i class="fas fa-coins me-3"></i>Lot Size
+                </label>
+                <input name="Lots" type="number" step="0.01" min="0.01" class="form-control form-control-lg" asp-for="Lots" placeholder="مثلاً 0.01" />
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label text-gold fs-4 mb-3">
+                    <i class="fas fa-arrow-down me-3"></i>Stop Loss
+                </label>
+                <input name="StopLoss" type="number" step="0.00001" class="form-control form-control-lg" asp-for="StopLoss" placeholder="مثلاً 1.0800 یا 0 برای بدون SL" />
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label text-gold fs-4 mb-3">
+                    <i class="fas fa-arrow-up me-3"></i>Take Profit 
+                </label>
+                <input name="TakeProfit" type="number" step="0.00001" class="form-control form-control-lg" asp-for="TakeProfit" placeholder="مثلاً 1.1000 یا 0 برای بدون TP" />
+            </div>
+
+            <div class="mb-5">
+                <label class="form-label text-gold fs-4 mb-3">
+                    <i class="fas fa-comment-dots me-3"></i>Comment
+                </label>
+                <input name="Comment" class="form-control form-control-lg" asp-for="Comment" placeholder="TreadRemot" />
+            </div>
+
+            <!-- دکمه بزرگ و خفن وسط صفحه -->
+            <div class="text-center mt-5">
+                <button type="submit" class="btn btn-trade shadow-lg border-0 fw-bold position-relative overflow-hidden"
+                        style="height: 70px; font-size: 1.8rem; width: 90%; max-width: 500px; border-radius: 20px;">
+                    <span class="position-relative z-3">Confirm & Open Trade</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+</body>
+</html>
